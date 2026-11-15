@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-file="$HOME/.bookmarks.test"
+file="$HOME/.bookmarks"
 
 if [[ ! -f "$file" ]]; then
     touch "$file"
