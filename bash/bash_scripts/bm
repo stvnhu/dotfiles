@@ -1,0 +1,30 @@
+#!/usr/bin/bash
+
+file="$HOME/.bookmarks.test"
+
+if [[ ! -f "$file" ]]; then
+    touch "$file"
+    echo "Created: $file"
+fi
+
+case "$1" in
+'-a')
+    if [[ -z "$2" || -z "$3" ]]; then
+        echo "Usage: bm -a <title> <url>"
+        exit
+    fi
+    echo -e "$2\t$3" >>"$file"
+    echo "Added: $2 -> $3"
+    ;;
+'-r')
+    selection="$(fzf --with-nth=1 --delimiter='\t' --preview 'echo {2}' --preview-window=up:1 <"$file")"
+    [[ -z "$selection" ]] && exit
+    grep -v "$selection" "$file" >"$file.tmp" && mv "$file.tmp" "$file"
+    echo "Removed: $selection"
+    ;;
+*)
+    selection="$(fzf --with-nth=1 --delimiter='\t' --preview 'echo {2}' --preview-window=up:1 <"$file")"
+    [[ -z "$selection" ]] && exit
+    xdg-open "$(cut -f2 <<<"$selection")" 2>/dev/null
+    ;;
+esac
