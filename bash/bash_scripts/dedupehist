@@ -1,0 +1,15 @@
+#!/usr/bin/bash
+
+file="$HOME/.bash_history"
+
+if [[ ! -f "$file" ]]; then
+    echo "$file not found"
+    exit 1
+fi
+
+tac "$file" | awk '!seen[$0]++' | tac >"$file.tmp" &&
+    mv "$file.tmp" "$file" &&
+    history -c &&
+    history -r "$file"
+
+echo 'deduplicated history'
