@@ -7,8 +7,9 @@
 shopt -s histappend
 
 # Environment variables
-HISTSIZE=1024
-HISTFILESIZE=1024
+HISTSIZE=4096
+HISTFILESIZE=4096
+HISTCONTROL=ignorespace
 PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 export FZF_DEFAULT_OPTS='--reverse --cycle'
 export PATH="$HOME/dotfiles/bash/bash_scripts/:$PATH"
@@ -43,6 +44,3 @@ bind -x '"\C-r": __fzf_history_sync__'
 # Aliases
 alias ls='ls --color'
 alias grep='grep --color'
-
-# Unity CLI
-case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
