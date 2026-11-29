@@ -12,7 +12,7 @@ HISTFILESIZE=4096
 HISTCONTROL=ignorespace
 PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 export FZF_DEFAULT_OPTS='--reverse --cycle'
-export PATH="$HOME/dotfiles/bash/bash_scripts/:$PATH"
+export PATH="$HOME/dotfiles/bash/scripts/:$PATH"
 
 # Plugins
 eval "$(zoxide init bash)"
