@@ -1,0 +1,38 @@
+#!/usr/bin/bash
+
+dotfiles="$HOME/dotfiles"
+file="$dotfiles/.symlink"
+file_lock="$HOME/.symlink.lock"
+
+if [[ ! -f "$file" ]]; then
+    echo "$file not found"
+    exit 1
+fi
+
+if [[ ! -f "$file_lock" ]]; then
+    touch "$file_lock"
+fi
+
+while IFS=':' read -r key path; do
+    found=0
+    while IFS=':' read -r target destination; do
+        if [[ "$key" == "$target" ]]; then
+            found=1
+            break
+        fi
+    done <"$file"
+    if (("$found" == 0)); then
+        rm "$path"
+        echo "removed: $path"
+    fi
+done <"$file_lock"
+
+: >"$file_lock"
+
+while IFS=':' read -r target destination; do
+    [[ "${target:0:1}" == '#' ]] && continue
+    [[ -z "$target" && -z "$destination" ]] && continue
+    ln -sf "$dotfiles/$target" "$HOME/$destination"
+    echo "$target:$HOME/$destination${target##*/}" >>"$file_lock"
+    echo "added: $HOME/$destination${target##*/}"
+done <"$file"
