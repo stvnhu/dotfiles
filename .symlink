@@ -7,7 +7,7 @@ bash/.bashrc:
 tmux/.tmux.conf:
 vim/.vimrc:
 
-# ~/.config
+# in ~/.config
 alacritty:.config/
 dunst:.config/
 i3:.config/
@@ -15,7 +15,7 @@ i3status-rust:.config/
 nvim:.config/
 rofi:.config/
 
-
+# unused
 # home-manager:.config/
 vscode/settings.json:.config/Code/User/
 emacs:.config/
