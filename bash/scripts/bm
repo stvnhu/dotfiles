@@ -10,7 +10,7 @@ fi
 case "$1" in
 '-a')
     if [[ -z "$2" || -z "$3" ]]; then
-        echo "Usage: bm -a <title> <url>"
+        echo 'Usage: bm -a <title> <url>'
         exit
     fi
     echo -e "$2\t$3" >>"$file"
