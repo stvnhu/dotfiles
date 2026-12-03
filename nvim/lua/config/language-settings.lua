@@ -1,5 +1,6 @@
 return {
 	treesitter_parsers = {
+		"regex", -- for Snacks plugin
 		"lua",
 		"bash",
 		"javascript",

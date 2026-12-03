@@ -20,11 +20,6 @@ vim.opt.updatetime = 250
 vim.opt.timeoutlen = 250
 vim.opt.confirm = true
 
-vim.opt.diffopt:append({
-	"linematch:60",
-	"algorithm:patience",
-})
-
 vim.diagnostic.config({
 	severity_sort = true,
 	virtual_text = true,
