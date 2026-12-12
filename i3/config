@@ -6,7 +6,7 @@
 set $mod Mod4
 
 # External Programs
-exec_always --no-startup-id picom -b
+exec_always --no-startup-id picom -b --fade-in-step=1 --fade-out-step=1 --fade-delta=0
 bindsym $mod+Return exec alacritty
 bindsym $mod+d exec --no-startup-id "rofi -show drun"
 exec_always --no-startup-id feh --bg-fill ~/dotfiles/i3/wallpaper.png
