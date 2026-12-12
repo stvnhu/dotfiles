@@ -1,11 +1,12 @@
 
 # dependencies
-# i3, i3status-rust, alacritty, rofi, feh, dunst, maim, xclip
+# i3, i3status-rust, picom, alacritty, rofi, feh, dunst, maim, xclip
 # JetBrainsMonoNL font
 
 set $mod Mod4
 
 # External Programs
+exec_always --no-startup-id picom -b
 bindsym $mod+Return exec alacritty
 bindsym $mod+d exec --no-startup-id "rofi -show drun"
 exec_always --no-startup-id feh --bg-fill ~/dotfiles/i3/wallpaper.png
