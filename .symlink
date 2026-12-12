@@ -5,7 +5,6 @@
 # in ~
 bash/.bashrc:
 tmux/.tmux.conf:
-vim/.vimrc:
 
 # in ~/.config
 alacritty:.config/
@@ -16,6 +15,7 @@ nvim:.config/
 rofi:.config/
 
 # unused
+# vim/.vimrc:
 # home-manager:.config/
-vscode/settings.json:.config/Code/User/
+# vscode/settings.json:.config/Code/User/
 emacs:.config/
