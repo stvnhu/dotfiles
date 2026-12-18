@@ -4,6 +4,7 @@
 
 # in ~
 bash/.bashrc:
+emacs/.emacs:
 tmux/.tmux.conf:
 
 # in ~/.config
@@ -18,4 +19,4 @@ rofi:.config/
 # vim/.vimrc:
 # home-manager:.config/
 # vscode/settings.json:.config/Code/User/
-emacs:.config/
+# emacs:.config/
