@@ -10,7 +10,6 @@
    '("e13beeb34b932f309fb2c360a04a460821ca99fe58f69e65557d6c1b10ba18c7"
      default))
  '(global-display-line-numbers-mode t)
- '(inhibit-startup-buffer-menu t)
  '(make-backup-files nil)
  '(menu-bar-mode nil)
  '(package-archives
@@ -18,6 +17,8 @@
      ("nongnu" . "https://elpa.nongnu.org/nongnu/")
      ("melpa-stable" . "https://stable.melpa.org/packages/")))
  '(package-selected-packages '(ghostel gruber-darker-theme))
+ '(read-buffer-completion-ignore-case t)
+ '(read-file-name-completion-ignore-case t)
  '(scroll-bar-mode nil)
  '(tool-bar-mode nil)
  '(warning-suppress-types '((files missing-lexbind-cookie))))
