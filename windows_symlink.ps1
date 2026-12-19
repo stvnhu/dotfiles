@@ -1,0 +1,1 @@
+New-Item -ItemType SymbolicLink -Path "$env:APPDATA\alacritty" -Target "$HOME\Desktop\dotfiles\alacritty"
