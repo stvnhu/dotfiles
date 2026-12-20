@@ -1,1 +1,2 @@
 New-Item -ItemType SymbolicLink -Path "$env:APPDATA\alacritty" -Target "$HOME\Desktop\dotfiles\alacritty"
+New-Item -ItemType SymbolicLink -Path "$env:APPDATA\.emacs" -Target "$HOME\Desktop\dotfiles\emacs\.emacs"
